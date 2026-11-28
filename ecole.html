@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Maquette Site École</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:wght@600;700&display=swap">
+<style>
+/* Layout: bandeau maquette, hero asymétrique, services en grille, infos pratiques */
+:root{--bg:#f7f7fc;--fg:#1a1c3a;--muted:#555878;--card:#ffffff;--line:#dedff0;--accent:#3b3fbf;--accent-fg:#fff;--band:#14181f;--band-fg:#f2f4f7;
+--display:'Bricolage Grotesque',Georgia,serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12132b;--fg:#e9eaf8;--muted:#a0a3c8;--card:#1b1d3d;--line:#2d3060;--accent:#a3a6ff;--accent-fg:#0b0e12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12132b;--fg:#e9eaf8;--muted:#a0a3c8;--card:#1b1d3d;--line:#2d3060;--accent:#a3a6ff;--accent-fg:#0b0e12;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+.demo{background:var(--band);color:var(--band-fg);font-size:13px;margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));text-align:center}
+.demo a{color:#7ee0a8;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--display);font-size:1.4rem;font-weight:700;letter-spacing:.01em}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+nav a{color:inherit;text-decoration:none}nav a:hover,nav a:focus-visible{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;padding:48px 0 40px;align-items:center}
+.hero>*{min-width:0}
+h1{font-family:var(--display);font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.08;margin:0 0 16px;text-wrap:balance}
+.lead{color:var(--muted);font-size:1.08rem;margin:0 0 24px;max-width:52ch}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:13px 22px;border-radius:6px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);margin-left:8px}
+.btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.panel{background:var(--accent);color:var(--accent-fg);border-radius:10px;padding:28px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.panel b{font-family:var(--display);font-size:2.4rem;line-height:1}
+.panel span{opacity:.9;font-size:14px}
+h2{font-family:var(--display);font-size:1.7rem;margin:0 0 20px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:15px}
+.tag{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:0}
+dt{color:var(--muted)}dd{margin:0}
+footer{padding:28px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 18px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+input,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-width:0;width:100%}
+input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.pick{margin-top:14px;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pick:hover,.pick:focus-visible{background:var(--accent);color:var(--accent-fg)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.copy{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:12px 16px;font:inherit;font-size:15px;cursor:pointer}
+#msg{color:var(--accent);font-size:14px;margin:10px 0 0;min-height:1.4em}
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#1faa59;color:#fff;padding:13px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);z-index:20}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding-top:32px}.panel{min-height:160px}.btn.ghost{margin:10px 0 0}}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-1px)}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration réalisée par Neema Digit SAS &middot; WhatsApp <a href="https://wa.me/22668884814">+226 68884814</a></div>
+<div class="wrap">
+<header><div class="logo">Votre École</div><nav><a href="#services">Nos cycles</a><a href="#pourquoi">La vie de l'école</a><a href="#reserver">Inscription</a><a href="#infos">Infos pratiques</a></nav></header>
+<div class="hero"><div><div class="tag">École privée &middot; Ouagadougou</div><h1>Les parents choisissent l'école qu'ils comprennent en trente secondes.</h1><p class="lead">Cycles, frais de scolarité, calendrier d'inscription et vie de l'école présentés simplement, avec un contact direct par WhatsApp.</p><a class="btn" href="#reserver">Inscrire mon enfant</a><a class="btn ghost" href="#services">Nos cycles</a></div>
+<div class="panel"><b>Inscriptions</b><span>Ouvertes, avec formulaire et pièces à fournir</span></div></div>
+<section id="services"><h2>Nos cycles</h2><div class="grid"><div class="card"><h3>Maternelle</h3><p>Éveil, langage et autonomie dès le plus jeune âge.</p><button type="button" class="pick" data-v="Maternelle">Choisir</button></div><div class="card"><h3>Primaire</h3><p>Programme officiel, suivi individuel, activités.</p><button type="button" class="pick" data-v="Primaire">Choisir</button></div><div class="card"><h3>Secondaire</h3><p>Préparation aux examens, orientation.</p><button type="button" class="pick" data-v="Secondaire">Choisir</button></div></div></section>
+<section id="pourquoi"><h2>La vie de l'école</h2><div class="grid"><div class="card"><h3>Résultats</h3><p>Vos taux de réussite aux examens, chiffres à l'appui.</p></div><div class="card"><h3>Actualités</h3><p>Dates de rentrée, réunions, événements.</p></div><div class="card"><h3>Espace parents</h3><p>Informations utiles et contact rapide.</p></div></div></section>
+<section id="reserver"><h2>Demande d'inscription</h2><form id="f" autocomplete="off"><label>Nom du parent<input name="Parent" id="n" type="text" placeholder="Votre nom" required></label><label>Prénom de l'enfant<input name="Enfant" type="text"></label><label>Cycle<select name="Cycle" id="opt"><option>Maternelle</option><option>Primaire</option><option>Secondaire</option></select></label><label>Classe souhaitée<input name="Classe" type="text"></label></form>
+<div class="actions"><a id="send" class="btn" href="https://wa.me/22668884814" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><button type="button" class="copy" id="copy">Copier le numéro +226 68884814</button></div>
+<p id="msg" role="status"></p><p style="color:var(--muted);font-size:14px;margin:6px 0 0">Dans cette maquette, le message part vers Neema Digit SAS. Sur votre site, il arrivera sur votre propre numéro WhatsApp.</p></section>
+<section id="infos"><h2>Infos pratiques</h2><dl><dt>Adresse</dt><dd>Votre adresse, avec plan d'accès</dd><dt>Horaires</dt><dd>Du lundi au vendredi, de 7 h 30 à 17 h (exemple)</dd><dt>Téléphone</dt><dd>Votre numéro ici</dd><dt>Inscriptions</dt><dd>Dossier à retirer au secrétariat ou à envoyer sur WhatsApp</dd></dl></section>
+<footer>Contenu d'exemple, remplacé par les vraies informations de votre établissement. Site rapide sur téléphone, bouton WhatsApp, référencement Google. Proposé par Neema Digit SAS, WhatsApp <a href="https://wa.me/22668884814" style="color:var(--accent)">+226 68884814</a>.</footer>
+<a class="fab" id="fab" href="https://wa.me/22668884814" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+(function(){var WA="https://wa.me/22668884814",INTRO="Bonjour, je souhaite inscrire mon enfant (maquette École).";
+var f=document.getElementById("f"),a=document.getElementById("send"),fab=document.getElementById("fab"),m=document.getElementById("msg");
+function build(){var l=[INTRO];for(var i=0;i<f.elements.length;i++){var e=f.elements[i];if(e.name&&e.value){l.push(e.name+" : "+e.value)}}
+var u=WA+"?text="+encodeURIComponent(l.join("\n"));a.href=u;return u}
+f.addEventListener("input",build);f.addEventListener("submit",function(e){e.preventDefault()});
+a.addEventListener("click",function(e){if(!f.elements[0].value.trim()){e.preventDefault();m.textContent="Indiquez votre nom pour continuer.";f.elements[0].focus()}else{m.textContent="WhatsApp s'ouvre avec votre message prêt à envoyer."}});
+fab.href=WA+"?text="+encodeURIComponent(INTRO+"\nJ'ai une question.");
+var ps=document.querySelectorAll(".pick");for(var i=0;i<ps.length;i++){ps[i].addEventListener("click",function(){var s=document.getElementById("opt");s.value=this.getAttribute("data-v");build();document.getElementById("reserver").scrollIntoView();m.textContent="Choix ajouté : "+s.value+". Complétez le formulaire.";})}
+document.getElementById("copy").addEventListener("click",function(){var b=this,t="+226 68884814";function ok(){b.textContent="Numéro copié"}
+function fb(){var r=document.createRange();r.selectNodeContents(document.getElementById("copy"));b.textContent="Numéro : "+t+" (sélectionnez et copiez)"}
+try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}});
+build();})();
+</script>
+</div>
+</body>
+</html>
